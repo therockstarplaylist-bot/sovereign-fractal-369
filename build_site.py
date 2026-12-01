@@ -5,13 +5,21 @@ import html, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+REPO_BLOB = "https://github.com/therockstarplaylist-bot/sovereign-fractal-369/blob/main/"
+
+
+def fix_href(h):
+    """The page may be served without the repo files next to it, so point relative links at GitHub."""
+    return h if h.startswith(("http://", "https://", "#")) else REPO_BLOB + h
+
+
 def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<em>\1</em>", t)
-    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), t)
-    t = re.sub(r"(?<![\">=])(https?://[^\s<)]+[^\s<).,;])", r'<a href="\1">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: '<a href="%s">%s</a>' % (fix_href(m.group(2)), m.group(1)), t)
+    t = re.sub(r"(?<![\">=])(https?://(?:[^\s<()]|\([^\s<()]*\))+[^\s<().,;])", r'<a href="\1">\1</a>', t)
     return t
 
 
@@ -79,7 +87,7 @@ def results_block():
     return ("<h2>Results summary</h2><p>%s</p><p>Means over 30 seeds (1000-1029), 180 steps each:</p>"
             "<table><thead><tr><th>regime</th><th>mode</th><th>rate changes/run</th><th>stability mean</th><th>stability sd</th>"
             "<th>breach fraction</th><th>Itandis latched runs</th></tr></thead><tbody>%s</tbody></table>"
-            "<p>Raw files: <a href=\"results/\">results/</a> on the repo (JSONL, CSV, JSON).</p>" % (html.escape(single), "".join(rows)))
+            "<p>Raw files: <code>results/</code> in the repo (JSONL, CSV, JSON).</p>" % (html.escape(single), "".join(rows)))
 
 
 CSS = """body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1b1b1f;background:#fafafa}
@@ -94,7 +102,8 @@ def main():
     readme = open(os.path.join(HERE, "README.md")).read()
     analysis = open(os.path.join(HERE, "ANALYSIS.md")).read()
     body = ('<nav><a href="#readme">README</a><a href="#results">Results</a><a href="#analysis">Analysis</a>'
-            '<a href="source/PROVENANCE.md">Source provenance</a></nav>'
+            '<a href="' + REPO_BLOB + 'source/PROVENANCE.md">Source provenance</a>'
+            '<a href="' + REPO_BLOB.replace('/blob/main/', '') + '">Repository</a></nav>'
             '<section id="readme">%s</section><section id="results">%s</section><section id="analysis">%s</section>'
             % (md(readme), results_block(), md(analysis)))
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
