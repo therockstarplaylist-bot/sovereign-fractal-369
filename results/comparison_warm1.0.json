@@ -1,0 +1,156 @@
+{
+  "config": {
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029
+    ],
+    "cycles": 180,
+    "max_modules": 20000.0,
+    "initial_fragments": 50.0,
+    "warm_cubes": 1.0
+  },
+  "results": {
+    "baseline": {
+      "runs": 30,
+      "terminal_latched_runs": 1,
+      "stopped_by_module_cap": 0,
+      "audit_mismatches": 0,
+      "convergence_intervals_seen": [
+        9
+      ],
+      "final_modules": {
+        "mean": 231.36176,
+        "median": 232.28145,
+        "min": 222.3651,
+        "max": 236.5254
+      },
+      "stability_mean": {
+        "mean": 0.70144,
+        "median": 0.70056,
+        "min": 0.70011,
+        "max": 0.70542
+      },
+      "stability_stdev": {
+        "mean": 0.0221,
+        "median": 0.02147,
+        "min": 0.0193,
+        "max": 0.02724
+      },
+      "stability_min": {
+        "mean": 0.64309,
+        "median": 0.64587,
+        "min": 0.58725,
+        "max": 0.66076
+      },
+      "breach_fraction": {
+        "mean": 0.00019,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.00556
+      },
+      "rate_changes": {
+        "mean": 178.36667,
+        "median": 179.0,
+        "min": 176,
+        "max": 179
+      },
+      "rate_stdev": {
+        "mean": 0.00034,
+        "median": 0.0003,
+        "min": 0.00014,
+        "max": 0.00068
+      },
+      "convergence_events": {
+        "mean": 20.0,
+        "median": 20.0,
+        "min": 20,
+        "max": 20
+      }
+    },
+    "gated": {
+      "runs": 30,
+      "terminal_latched_runs": 0,
+      "stopped_by_module_cap": 0,
+      "audit_mismatches": 0,
+      "convergence_intervals_seen": [
+        9
+      ],
+      "final_modules": {
+        "mean": 218.01038,
+        "median": 227.79065,
+        "min": 172.5825,
+        "max": 235.25
+      },
+      "stability_mean": {
+        "mean": 0.71141,
+        "median": 0.70449,
+        "min": 0.69945,
+        "max": 0.74527
+      },
+      "stability_stdev": {
+        "mean": 0.03324,
+        "median": 0.03296,
+        "min": 0.02541,
+        "max": 0.05024
+      },
+      "stability_min": {
+        "mean": 0.64869,
+        "median": 0.64894,
+        "min": 0.60342,
+        "max": 0.67287
+      },
+      "breach_fraction": {
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "rate_changes": {
+        "mean": 19.96667,
+        "median": 20.0,
+        "min": 19,
+        "max": 20
+      },
+      "rate_stdev": {
+        "mean": 0.00097,
+        "median": 0.00099,
+        "min": 0.00073,
+        "max": 0.0017
+      },
+      "convergence_events": {
+        "mean": 20.0,
+        "median": 20.0,
+        "min": 20,
+        "max": 20
+      }
+    }
+  }
+}
