@@ -1,0 +1,30 @@
+{
+  "mode": "baseline",
+  "seed": 42,
+  "warm_cubes": null,
+  "steps_run": 180,
+  "stop_reason": "cycles_reached",
+  "final_modules": 59.9908,
+  "final_cubes": 59,
+  "final_rate": 0.001,
+  "final_lever": 0.00015,
+  "stability_mean": 0.91139,
+  "stability_stdev": 0.01855,
+  "stability_min": 0.79741,
+  "stability_max": 0.95736,
+  "breach_steps": 0,
+  "breach_fraction": 0.0,
+  "itandis_terminal_latched": false,
+  "rate_changes": 2,
+  "rate_stdev": 0.000135,
+  "sustainable_fraction": 1.0,
+  "convergence_events": 20,
+  "convergence_intervals": [
+    9
+  ],
+  "audit": {
+    "checks": 20,
+    "mismatches": 0,
+    "details": []
+  }
+}
