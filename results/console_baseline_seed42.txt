@@ -1,0 +1,5 @@
+mode=baseline seed=42 steps=180 stop=cycles_reached
+  modules 60.0 -> cubes 59 | rate final 0.00100 | lever 0.000
+  stability mean 0.9114 sd 0.0186 min 0.797 max 0.957 | breaches 0 (0.0%) | Itandis TERMINAL latched: False
+  convergence events 20, intervals seen [9] | rate changes 2 | audit mismatches 0 / 20 checks
+  wrote steps_/convergence_/summary_ files to results
